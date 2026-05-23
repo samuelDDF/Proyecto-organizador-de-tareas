@@ -1,0 +1,41 @@
+/* Tarjeta personalizada */
+.custom-card {
+  border-radius: 12px;
+  border: 2px solid #4a90e2;
+  transition: transform 0.2s ease-in-out;
+}
+.custom-card:hover {
+  transform: scale(1.02);
+}
+
+/* Encabezado */
+.custom-header {
+  background: linear-gradient(90deg, #4a90e2, #50c9c3);
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+/* Inputs */
+.custom-input, .custom-textarea, .custom-select {
+  border-radius: 8px;
+  border: 1.5px solid #4a90e2;
+}
+.custom-input:focus, .custom-textarea:focus, .custom-select:focus {
+  border-color: #50c9c3;
+  box-shadow: 0 0 8px rgba(80, 201, 195, 0.5);
+}
+
+/* Botón */
+.custom-btn {
+  background-color: #0ca0ce;
+  color: rgb(46, 44, 44);
+  font-weight: bold;
+  border-radius: 100px;
+  padding: 10px 20px;
+  transition: background 0.3s ease;
+}
+.custom-btn:hover {
+  background-color: #1373e0;
+}
