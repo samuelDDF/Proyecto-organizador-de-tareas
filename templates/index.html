@@ -68,7 +68,7 @@
     <!-- Buscar -->
     <div class="card shadow custom-card mt-4">
       <div class="card-header custom-header">
-        🔍 Buscar proyecto por nombre
+         Buscar proyecto por nombre
       </div>
       <div class="card-body">
         <form action="/buscar" method="post" class="d-flex">
@@ -90,4 +90,19 @@
         </form>
       </div>
     </div>
-
+<div class="card shadow custom-card mt-4">
+      <div class="card-header custom-header">
+        Proyectos registrados
+      </div>
+      <div class="card-body">
+        <ul class="list-group">
+          {% for p in proyectos %}
+            {% if p.nombre != "Proyecto Base" %}
+              <li class="list-group-item">
+                <b>{{ p.nombre }}</b> | {{ p.descripcion }} | Vence: {{ p.vencimiento }} | Importancia: {{ p.importancia }}
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
