@@ -2,6 +2,15 @@ body {
   font-family: Arial, sans-serif;
 }
 
+/* Inputs */
+.custom-input, .custom-textarea, .custom-select {
+  border-radius: 8px;
+  border: 1.5px solid #4a90e2;
+}
+.custom-input:focus, .custom-textarea:focus, .custom-select:focus {
+  border-color: #50c9c3;
+  box-shadow: 0 0 8px rgba(80, 201, 195, 0.5);
+}
 .custom-background {
   position: fixed;
   top: 0;
