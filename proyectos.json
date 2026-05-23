@@ -1,0 +1,20 @@
+[
+    {
+        "nombre": "Examen de Sistemas",
+        "descripcion": "Evaluaci\u00f3n final",
+        "importancia": 5,
+        "vencimiento": "2026-05-23"
+    },
+    {
+        "nombre": "Proyecto AWS",
+        "descripcion": "Trabajo en la nube",
+        "importancia": 4,
+        "vencimiento": "2026-05-25"
+    },
+    {
+        "nombre": "proyecto buenas practicas",
+        "descripcion": "este es el proyecto de buenas practicas",
+        "importancia": 5,
+        "vencimiento": "2026-05-27"
+    }
+]
