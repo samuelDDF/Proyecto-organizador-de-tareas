@@ -44,31 +44,6 @@
         </form>
       </div>
     </div>
-<!-- Buscar proyecto -->
-<div class="card shadow custom-card mt-4">
-  <div class="card-header custom-header">
-    🔍 Buscar proyecto por nombre
-  </div>
-  <div class="card-body">
-    <form action="/buscar" method="post" class="d-flex">
-      <input type="text" name="buscar_nombre" class="form-control me-2" placeholder="Nombre del proyecto" required>
-      <button type="submit" class="btn custom-btn">Buscar</button>
-    </form>
-  </div>
-</div>
-
-<!-- Eliminar proyecto -->
-<div class="card shadow custom-card mt-4">
-  <div class="card-header custom-header">
-    🗑️ Eliminar proyecto por nombre
-  </div>
-  <div class="card-body">
-    <form action="/eliminar" method="post" class="d-flex">
-      <input type="text" name="eliminar_nombre" class="form-control me-2" placeholder="Nombre del proyecto" required>
-      <button type="submit" class="btn btn-danger">Eliminar</button>
-    </form>
-  </div>
-</div>
 
     <!-- Filtro -->
     <div class="card shadow custom-card mt-4">
@@ -90,23 +65,29 @@
       </div>
     </div>
 
-    <!-- Lista -->
+    <!-- Buscar -->
     <div class="card shadow custom-card mt-4">
       <div class="card-header custom-header">
-        Proyectos registrados
+        🔍 Buscar proyecto por nombre
       </div>
       <div class="card-body">
-        <ul class="list-group">
-          {% for p in proyectos %}
-            {% if p.nombre != "Proyecto Base" %}
-              <li class="list-group-item">
-                <b>{{ p.nombre }}</b> | {{ p.descripcion }} | Vence: {{ p.vencimiento }} | Importancia: {{ p.importancia }}
-              </li>
-            {% endif %}
-          {% endfor %}
-        </ul>
+        <form action="/buscar" method="post" class="d-flex">
+          <input type="text" name="buscar_nombre" class="form-control me-2" placeholder="Nombre del proyecto" required>
+          <button type="submit" class="btn custom-btn">Buscar</button>
+        </form>
       </div>
     </div>
-  </div>
-</body>
-</html>
+
+    <!-- Eliminar -->
+    <div class="card shadow custom-card mt-4">
+      <div class="card-header custom-header">
+        Eliminar proyecto por nombre
+      </div>
+      <div class="card-body">
+        <form action="/eliminar" method="post" class="d-flex">
+          <input type="text" name="eliminar_nombre" class="form-control me-2" placeholder="Nombre del proyecto" required>
+          <button type="submit" class="btn btn-danger">Eliminar</button>
+        </form>
+      </div>
+    </div>
+

@@ -75,7 +75,7 @@ def index():
         return redirect("/")
 
     proyectos = arbol.listar_proyectos()
-    return render_template("index.html", proyectos=proyectos, filtro="0")
+    return render_template("index.html", proyectos=proyectos, filtro="0", mensaje=None)
 
 @app.route("/filtrar", methods=["POST"])
 def filtrar():
@@ -87,10 +87,7 @@ def filtrar():
     if nivel != "0":  # 0 = Todos
         proyectos = [p for p in proyectos if str(p.importancia) == nivel]
 
-    return render_template("index.html", proyectos=proyectos, filtro=nivel)
-
-if __name__ == "__main__":
-    app.run(debug=True)
+    return render_template("index.html", proyectos=proyectos, filtro=nivel, mensaje=f"Mostrando proyectos con importancia {nivel}")
 
 @app.route("/buscar", methods=["POST"])
 def buscar():
@@ -99,7 +96,7 @@ def buscar():
     cargar_proyectos(arbol)
     proyectos = arbol.listar_proyectos()
 
-    resultado = [p for p in proyectos if p.nombre.lower() == nombre]
+    resultado = [p for p in proyectos if nombre in p.nombre.lower()]
     return render_template("index.html", proyectos=resultado, filtro="buscar", mensaje=f"Resultado de búsqueda para: {nombre}")
 
 @app.route("/eliminar", methods=["POST"])
@@ -109,8 +106,10 @@ def eliminar():
     cargar_proyectos(arbol)
     proyectos = arbol.listar_proyectos()
 
-    # Filtramos todos menos el que coincide
     proyectos_filtrados = [p for p in proyectos if p.nombre.lower() != nombre]
-
     guardar_proyectos(proyectos_filtrados)
+
     return redirect("/")
+
+if __name__ == "__main__":
+    app.run(debug=True)
